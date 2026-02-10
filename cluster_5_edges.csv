@@ -1,0 +1,3 @@
+source,target,weight
+Flat,Gemm,10.0
+Pool4,Flat,10.0

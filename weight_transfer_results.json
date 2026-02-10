@@ -1,0 +1,62 @@
+{
+  "graph_analysis": {
+    "total_nodes": 3,
+    "node_weights": {
+      "/fc1/Gemm": 10.608299732208252,
+      "/relu/Relu": 10.0,
+      "/fc2/Gemm": 3.265304297208786
+    }
+  },
+  "node_cases": {
+    "/fc1/Gemm": {
+      "case": "A",
+      "in_edges_count": 0,
+      "out_edges_count": 1
+    },
+    "/relu/Relu": {
+      "case": "B",
+      "in_edges_count": 1,
+      "out_edges_count": 1
+    },
+    "/fc2/Gemm": {
+      "case": "Other",
+      "in_edges_count": 1,
+      "out_edges_count": 0
+    }
+  },
+  "transformations": {
+    "nodes_removed": 2,
+    "nodes_added": 4,
+    "transformations_by_node": {
+      "/fc1/Gemm": {
+        "case": "A",
+        "new_nodes": [
+          "/fc1/Gemm_part1",
+          "/fc1/Gemm_part2"
+        ]
+      },
+      "/relu/Relu": {
+        "case": "B",
+        "new_nodes": [
+          "/relu/Relu_part1",
+          "/relu/Relu_part2"
+        ]
+      },
+      "/fc2/Gemm": {
+        "case": "Other",
+        "new_nodes": []
+      }
+    }
+  },
+  "statistics": {
+    "case_counts": {
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "D": 0,
+      "Other": 1
+    },
+    "nodes_transformed": 2,
+    "new_nodes_added": 4
+  }
+}

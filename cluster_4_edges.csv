@@ -1,0 +1,4 @@
+source,target,weight
+Gemm3,ReLU6,100.0
+ReLU6,Gemm2,100.0
+ReLU7,Gemm3,10.0

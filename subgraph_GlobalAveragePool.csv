@@ -1,0 +1,2 @@
+Source,Target,Attributes
+/layer4/layer4.2/relu_2/Relu_output_0,/avgpool/GlobalAveragePool_output_0,N/A

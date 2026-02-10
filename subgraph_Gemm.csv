@@ -1,0 +1,7 @@
+Source,Target,Attributes
+input,/fc1/Gemm_output_0,N/A
+fc1.weight,/fc1/Gemm_output_0,N/A
+fc1.bias,/fc1/Gemm_output_0,N/A
+/relu/Relu_output_0,output,N/A
+fc2.weight,output,N/A
+fc2.bias,output,N/A

@@ -1,0 +1,5 @@
+source,target,weight,source_cluster,target_cluster
+Conv5,ReLU3,100.0,2,3
+ReLU7,Conv4,10.0,3,4
+ReLU5,Pool4,10.0,4,5
+Gemm2,ReLU4,100.0,5,1

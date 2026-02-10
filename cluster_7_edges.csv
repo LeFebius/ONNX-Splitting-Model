@@ -1,0 +1,6 @@
+source,target,weight
+Conv,ReLU5,100.0
+ReLU17,Conv,0.0
+ReLU17,Add4,0.0
+Conv11,Add4,100.0
+ReLU5,Conv11,10.0

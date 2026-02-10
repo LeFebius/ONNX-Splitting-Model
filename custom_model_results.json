@@ -1,0 +1,150 @@
+{
+  "original_graph": {
+    "nodes": 18,
+    "edges": 20,
+    "total_weight": 900.0
+  },
+  "transformed_graph": {
+    "nodes": 18,
+    "edges": 20,
+    "total_node_weight": 0.0,
+    "total_edge_weight": 690.0
+  },
+  "case_counts": {
+    "Caso 1": 15,
+    "Caso 2": 2,
+    "Caso 3": 0,
+    "Caso 4": 0,
+    "Caso 5": 1,
+    "Caso 6": 0,
+    "Altri": 0
+  },
+  "transformations": {
+    "/node1/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 0,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu/Relu": {
+      "case": "Caso 2",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 3,
+      "description": "Peso trasferito all'arco entrante"
+    },
+    "/node2/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_1/Relu": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/node3/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_2/Relu": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/node4/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_3/Relu": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/Add": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 2,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/Add_1": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 2,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/node5/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_4/Relu": {
+      "case": "Caso 2",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 2,
+      "description": "Peso trasferito all'arco entrante"
+    },
+    "/node6/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_5/Relu": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/node8/Gemm": {
+      "case": "Caso 1",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/relu_6/Relu": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/Add_2": {
+      "case": "Caso 1",
+      "original_weight": 10.0,
+      "in_edges": 2,
+      "out_edges": 1,
+      "description": "Peso trasferito all'arco uscente"
+    },
+    "/node7/Gemm": {
+      "case": "Caso 5",
+      "original_weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 0,
+      "description": "Peso trasferito all'arco entrante"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Source,Target,Attributes
+/avgpool/GlobalAveragePool_output_0,/Flatten_output_0,N/A

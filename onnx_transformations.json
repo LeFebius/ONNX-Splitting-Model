@@ -1,0 +1,36 @@
+{
+  "case_counts": {
+    "Caso 1": 2,
+    "Caso 2": 0,
+    "Caso 3": 0,
+    "Caso 4": 0,
+    "Caso 5": 1,
+    "Caso 6": 0,
+    "Altri": 0
+  },
+  "transformations": {
+    "/fc1/Gemm": {
+      "case": "Caso 1",
+      "weight": 100.0,
+      "in_edges": 0,
+      "out_edges": 1,
+      "action": "Nessuna trasformazione richiesta - peso gi\u00e0 sull'arco uscente"
+    },
+    "/relu/Relu": {
+      "case": "Caso 1",
+      "weight": 10.0,
+      "in_edges": 1,
+      "out_edges": 1,
+      "action": "Nessuna trasformazione richiesta - peso gi\u00e0 sull'arco uscente"
+    },
+    "/fc2/Gemm": {
+      "case": "Caso 5",
+      "weight": 100.0,
+      "in_edges": 1,
+      "out_edges": 0,
+      "action": "Nessuna trasformazione richiesta - peso gi\u00e0 sull'arco entrante"
+    }
+  },
+  "total_nodes": 3,
+  "nodes_transformed": 3
+}

@@ -1,0 +1,4 @@
+ID,Attributes,FLOPS,Parameters
+/fc1/Gemm,"{'alpha': 1.0, 'beta': 1.0, 'transB': 1}",0,3
+/relu/Relu,{},0,1
+/fc2/Gemm,"{'alpha': 1.0, 'beta': 1.0, 'transB': 1}",0,3

@@ -1,0 +1,314 @@
+ESERCIZIO 6: ELIMINAZIONE CARATTERE
+
+char * erase_char(const char * s, const char c);
+
+Spiegazione: Restituisce nuova stringa eliminando tutte le occorrenze del carattere c dalla stringa s.
+
+Soluzione:
+char * erase_char(char * s, char c) {
+    char * s_returned;
+
+giorgio moroder, [16/06/25 20:10]
+int i = 0;
+    
+    s_returned = malloc(strlen(s) + 1);
+    
+    while (*s != '\0') {
+        if (*s != c) {
+            s_returned[i] = *s;
+            i++;
+        }
+        s++;
+    }
+    
+    s_returned[i] = 0;
+    s_returned = realloc(s_returned, strlen(s_returned) + 1);
+    
+    return s_returned;
+}
+
+-----------------------------------------------------------------
+
+PATTERN FONDAMENTALI STRINGHE AVANZATE
+
+1. Allocazione array di struct
+struct_type *arr = calloc(size, sizeof(struct_type));
+
+2. Validazione parametri
+if (start <= end && end < strlen(s)) { /* procedi */ }
+
+3. Spostamento memoria in-place
+char *src = origine;
+char *dst = destinazione;
+while (*src != '\0') *dst++ = *src++;
+
+4. Doppia allocazione (array + elementi)
+// Prima alloca array
+array = calloc(n, sizeof(tipo));
+// Poi alloca ogni elemento
+array[i].campo = malloc(dimensione);
+
+5. Calcolo lunghezza con controllo NULL
+int len = (str != NULL) ? strlen(str) : 0;
+
+6. Realloc per ridurre memoria
+ptr = realloc(ptr, nuova_dimensione_minore);
+
+7. Copia manuale caratteri con controllo fine
+while (src < end && *src != '\0') *dst++ = *src++;
+
+8. Gestione puntatori multipli
+char *src = stringa_origine;
+char *dst = stringa_destinazione;
+char *end = src + lunghezza;
+
+9. Controllo finestra caratteri
+for (i = start_pos; s[i] != '\0'; i++) {
+    if (s[i-2] == s[i] || s[i-1] == s[i]) return 0;
+}
+
+10. Allocazione progressiva
+for (i = 0; i < n; i++) {
+    ptr = realloc(ptr, dimensione_corrente + nuova_dimensione);
+    /* aggiungi dati */
+    dimensione_corrente += nuova_dimensione;
+}
+
+giorgio moroder, [16/06/25 20:11]
+SCHEMA ESERCIZI STRINGHE AVANZATE - CASI BASE
+
+ESERCIZIO 1: STRTRIM - ELIMINAZIONE CARATTERI IN RANGE
+
+char *strtrim(char *s, unsigned int start, unsigned int end)
+
+Spiegazione: Modifica stringa s eliminando caratteri da posizione start a end (estremi inclusi). Riduce memoria tramite realloc. Posizioni contate da zero. Verifica validita parametri.
+
+Soluzione:
+char *strtrim(char *s, unsigned int a, unsigned int b){
+    int l = strlen(s);
+    
+    if (b < l && a <= b){
+        char *dst = s + a;
+        char *src = s + b + 1;
+        int i = 0;
+        
+        while (*src != '\0')
+            *dst++ = *src++;
+        *dst = '\0';
+        
+        s = realloc(s, l-(b-a));
+    }
+    
+    return s;
+}
+
+Punti chiave: Validazione parametri, spostamento memoria in-place, realloc per ridurre dimensione, gestione puntatori src/dst.
+
+-----------------------------------------------------------------
+
+ESERCIZIO 2: ARRAY STRUCT STRING - CREAZIONE ARRAY STRINGHE
+
+struct string {
+    char *seq;
+    int n;
+};
+
+struct string *f(char *a_Cstring[], int length);
+
+Spiegazione: Crea array di struct string da array di stringhe C. Ogni elemento ha seq puntatore a copia della stringa e n lunghezza. Alloca memoria per array e per ogni singola stringa.
+
+Soluzione:
+struct string *f(char *a_Cstring[], int length){
+    struct string *a = calloc(length, sizeof(struct string));
+    struct string *e = a;
+    int i;
+    
+    for (i=0; i<length; i++, e++){
+        int l;
+        char *end;
+        char *str = a_Cstring[i];
+        char *ptr;
+        
+        l = str != NULL ? strlen(str) : 0;
+        end = str+l;
+        
+        e->seq = ptr = malloc(l);
+        
+        while (str<end)
+            *ptr++ = *str++;
+        
+        e->n = l;
+    }
+    return a;
+}
+
+Punti chiave: Allocazione array struct, copia manuale stringhe, gestione casi NULL, calcolo lunghezze, doppia allocazione memoria.
+
+-----------------------------------------------------------------
+
+ESERCIZIO 3: CONTROLLO CARATTERI DIVERSI
+
+int all_3chars_diff(char * s);
+
+Spiegazione: Restituisce 1 se ogni sotto-stringa di 3 caratteri o meno contiene tutti caratteri diversi, 0 altrimenti. Caso NULL restituisce 0.
+
+Soluzione:
+int all_3chars_diff(char * s) {
+    int i;
+    
+    if (s == NULL)
+        return 0;
+    if (s[1] == '\0')
+        return 1;
+    if (s[0] == s[1])
+        return 0;
+    
+    for (i = 2; s[i] != '\0'; i++) {
+        if ((s[i-2] == s[i]) || (s[i-1] == s[i]))
+            return 0;
+    }
+    
+    return 1;
+}
+
+Punti chiave: Gestire casi base (NULL, 1 char, 2 char), controllare caratteri precedenti durante attraversamento.
+
+-----------------------------------------------------------------
+
+ESERCIZIO 4: ESTRAZIONE SOTTOSTRINGA
+
+char * get_sel(char * s, char sel);
+
+Spiegazione: Alloca e restituisce sottostringa da prima occorrenza (inclusa) di sel alla seconda (esclusa). Se una sola occorrenza, fino alla fine. Se nessuna occorrenza, restituisce NULL.
+
+Soluzione:
+char * get_sel(char * s, char sel) {
+    char * ret_str = NULL;
+    int i;
+    
+    for (; *s != 0 && *s != sel; s++);
+    
+    if (*s == sel) {
+        s++;
+        ret_str = malloc(strlen(s) + 1);
+        for (i = 0; s[i] != 0 && s[i] != sel; i++) {
+            ret_str[i] = s[i];
+        }
+        ret_str[i] = 0;
+        ret_str = realloc(ret_str, strlen(ret_str) + 1);
+    }
+    
+    return ret_str;
+}
+
+Punti chiave: Trovare prima occorrenza, allocare memoria, copiare fino a seconda occorrenza o fine stringa, terminare con '\0'.
+
+-----------------------------------------------------------------
+
+ESERCIZIO 5: CONCATENAZIONE ARRAY STRINGHE
+
+char * concatenate_strings(char ** v, unsigned int n);
+
+Spiegazione: Legge array v di n puntatori a stringhe e restituisce stringa concatenando tutte le stringhe. Se non possibile, restituisce NULL. Non usare strcat/strncat.
+
+Soluzione:
+char * concatenate_strings(char ** v, unsigned int n) {
+    char * ret_str = NULL;
+    int i, j, cnt, len_i;
+    
+    for (i = 0, cnt = 0; i < n; i++) {
+        len_i = strlen(v[i]);
+        ret_str = realloc(ret_str, cnt + len_i);
+        for (j = 0; j <
+
+giorgio moroder, [16/06/25 20:11]
+len_i; j++, cnt++) {
+            ret_str[cnt] = v[i][j];
+        }
+    }
+    
+    ret_str = realloc(ret_str, cnt + 1);
+    ret_str[cnt] = 0;
+    
+    return ret_str;
+}
+
+Punti chiave: Calcolare lunghezza progressiva, reallocare memoria dinamicamente, copiare carattere per carattere, aggiungere terminatore.
+
+-----------------------------------------------------------------
+
+ESERCIZIO 6: ELIMINAZIONE CARATTERE
+
+char * erase_char(const char * s, const char c);
+
+Spiegazione: Restituisce nuova stringa eliminando tutte le occorrenze del carattere c dalla stringa s.
+
+Soluzione:
+char * erase_char(char * s, char c) {
+    char * s_returned;
+    int i = 0;
+    
+    s_returned = malloc(strlen(s) + 1);
+    
+    while (*s != '\0') {
+        if (*s != c) {
+            s_returned[i] = *s;
+            i++;
+        }
+        s++;
+    }
+    
+    s_returned[i] = 0;
+    s_returned = realloc(s_returned, strlen(s_returned) + 1);
+    
+    return s_returned;
+}
+
+Punti chiave: Allocare memoria massima iniziale, copiare solo caratteri diversi da c, ridimensionare alla fine, terminare stringa.
+
+-----------------------------------------------------------------
+
+PATTERN FONDAMENTALI STRINGHE AVANZATE
+
+1. Allocazione array di struct
+struct_type *arr = calloc(size, sizeof(struct_type));
+
+2. Validazione parametri
+if (start <= end && end < strlen(s)) { /* procedi */ }
+
+3. Spostamento memoria in-place
+char *src = origine;
+char *dst = destinazione;
+while (*src != '\0') *dst++ = *src++;
+
+4. Doppia allocazione (array + elementi)
+// Prima alloca array
+array = calloc(n, sizeof(tipo));
+// Poi alloca ogni elemento
+array[i].campo = malloc(dimensione);
+
+5. Calcolo lunghezza con controllo NULL
+int len = (str != NULL) ? strlen(str) : 0;
+
+6. Realloc per ridurre memoria
+ptr = realloc(ptr, nuova_dimensione_minore);
+
+7. Copia manuale caratteri con controllo fine
+while (src < end && *src != '\0') *dst++ = *src++;
+
+8. Gestione puntatori multipli
+char *src = stringa_origine;
+char *dst = stringa_destinazione;
+char *end = src + lunghezza;
+
+9. Controllo finestra caratteri
+for (i = start_pos; s[i] != '\0'; i++) {
+    if (s[i-2] == s[i] || s[i-1] == s[i]) return 0;
+}
+
+10. Allocazione progressiva
+for (i = 0; i < n; i++) {
+    ptr = realloc(ptr, dimensione_corrente + nuova_dimensione);
+    /* aggiungi dati */
+    dimensione_corrente += nuova_dimensione;
+}

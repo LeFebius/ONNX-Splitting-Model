@@ -1,0 +1,39 @@
+[
+  {
+    "id": "/fc1/Gemm",
+    "op_type": "Gemm",
+    "mac_value": 32.0,
+    "inputs": [
+      "input",
+      "fc1.weight",
+      "fc1.bias"
+    ],
+    "outputs": [
+      "/fc1/Gemm_output_0"
+    ]
+  },
+  {
+    "id": "/relu/Relu",
+    "op_type": "Relu",
+    "mac_value": 0.0,
+    "inputs": [
+      "/fc1/Gemm_output_0"
+    ],
+    "outputs": [
+      "/relu/Relu_output_0"
+    ]
+  },
+  {
+    "id": "/fc2/Gemm",
+    "op_type": "Gemm",
+    "mac_value": 16.0,
+    "inputs": [
+      "/relu/Relu_output_0",
+      "fc2.weight",
+      "fc2.bias"
+    ],
+    "outputs": [
+      "output"
+    ]
+  }
+]

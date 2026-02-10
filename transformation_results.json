@@ -1,0 +1,42 @@
+{
+  "input_model": "simple_dnn.onnx",
+  "output_model": "weight_transferred_model.onnx",
+  "nodes_analyzed": 3,
+  "case_statistics": {
+    "A": 1,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "Other": 1
+  },
+  "transformations": {
+    "total_nodes_transformed": 2,
+    "total_new_nodes_created": 4
+  },
+  "node_transformations": {
+    "/fc1/Gemm": {
+      "case": "A",
+      "in_edges": 0,
+      "out_edges": 1,
+      "new_nodes": [
+        "/fc1/Gemm_part1",
+        "/fc1/Gemm_part2"
+      ]
+    },
+    "/relu/Relu": {
+      "case": "B",
+      "in_edges": 1,
+      "out_edges": 1,
+      "new_nodes": [
+        "/relu/Relu_part1",
+        "/relu/Relu_part2"
+      ]
+    },
+    "/fc2/Gemm": {
+      "case": "Other",
+      "in_edges": 1,
+      "out_edges": 0,
+      "new_nodes": []
+    }
+  }
+}

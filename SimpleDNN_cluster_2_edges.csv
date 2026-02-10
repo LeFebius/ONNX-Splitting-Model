@@ -1,0 +1,4 @@
+source,target,weight
+Pool3,Conv5,20.0
+ReLU,Pool3,10.0
+Conv3,ReLU,100.0

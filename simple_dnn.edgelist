@@ -1,0 +1,2 @@
+/fc1/Gemm /relu/Relu {'label': '/fc1/Gemm_output_0'}
+/relu/Relu /fc2/Gemm {'label': '/relu/Relu_output_0'}

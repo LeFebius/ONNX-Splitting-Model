@@ -1,0 +1,2 @@
+Source,Target,Attributes
+/fc1/Gemm_output_0,/relu/Relu_output_0,N/A

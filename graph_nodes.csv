@@ -1,0 +1,4 @@
+ID,OperationType,MACValue,Inputs,Outputs
+/fc1/Gemm,Gemm,32.0,"input,fc1.weight,fc1.bias",/fc1/Gemm_output_0
+/relu/Relu,Relu,0.0,/fc1/Gemm_output_0,/relu/Relu_output_0
+/fc2/Gemm,Gemm,16.0,"/relu/Relu_output_0,fc2.weight,fc2.bias",output
